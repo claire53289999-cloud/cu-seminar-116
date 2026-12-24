@@ -32,6 +32,29 @@
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    html.font-lg { font-size: 19px; }
+    html.font-xl { font-size: 21.5px; }
+    body.high-contrast {
+      background-color: #ffffff;
+      color: #000000;
+    }
+    body.high-contrast .text-slate-500,
+    body.high-contrast .text-slate-600,
+    body.high-contrast .text-slate-400 {
+      color: #1e293b !important;
+    }
+    body.high-contrast input,
+    body.high-contrast select,
+    body.high-contrast .border-slate-200,
+    body.high-contrast .border-slate-300 {
+      border-color: #334155 !important;
+      border-width: 1.5px !important;
+    }
+    .a11y-btn-active {
+      background-color: #0f766e;
+      color: #ffffff;
+      border-color: #0f766e;
+    }
     @media print {
       .no-print { display: none !important; }
       body { background: #ffffff !important; }
@@ -88,27 +111,26 @@
 
   <!-- Navigation Tabs -->
   <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2 overflow-x-auto">
-      <div class="flex items-center gap-1.5 min-w-max">
-        <button type="button" data-tab="form" class="tab-btn tab-active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition">
-          <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
-          線上報名
+    <div class="max-w-5xl mx-auto px-2 sm:px-6 py-2 flex items-center justify-between gap-2">
+      <div class="grid grid-cols-4 gap-1 sm:flex sm:items-center sm:gap-1.5 w-full sm:w-auto">
+        <button type="button" data-tab="form" class="tab-btn tab-active flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="clipboard-edit" class="w-4 h-4 shrink-0"></i>
+          <span>線上報名</span>
         </button>
-        <button type="button" data-tab="list" class="tab-btn tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition">
-          <i data-lucide="lock" class="w-4 h-4"></i>
-          管理名單
-          <span id="nav-count-badge" class="hidden ml-0.5 px-1.5 py-0.5 rounded-full text-xs bg-slate-200 text-slate-700 font-semibold">0</span>
+        <button type="button" data-tab="schedule" class="tab-btn tab-inactive flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="list-ordered" class="w-4 h-4 shrink-0"></i>
+          <span>課程配當</span>
         </button>
-        <button type="button" data-tab="schedule" class="tab-btn tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition">
-          <i data-lucide="list-ordered" class="w-4 h-4"></i>
-          課程配當表
+        <button type="button" data-tab="venue" class="tab-btn tab-inactive flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="navigation" class="w-4 h-4 shrink-0"></i>
+          <span>場地交通</span>
         </button>
-        <button type="button" data-tab="venue" class="tab-btn tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition">
-          <i data-lucide="navigation" class="w-4 h-4"></i>
-          場地與交通
+        <button type="button" data-tab="list" class="tab-btn tab-inactive flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 px-1 sm:px-3.5 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-sm font-medium transition">
+          <i data-lucide="lock" class="w-4 h-4 shrink-0"></i>
+          <span class="inline-flex items-center gap-0.5">管理名單<span id="nav-count-badge" class="hidden px-1 py-0 rounded-full text-[10px] bg-slate-200 text-slate-700 font-semibold leading-tight">0</span></span>
         </button>
       </div>
-      <span id="open-cloud-modal-nav" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border bg-emerald-50 text-emerald-700 border-emerald-200">
+      <span id="open-cloud-modal-nav" class="hidden sm:inline-flex shrink-0 items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border bg-emerald-50 text-emerald-700 border-emerald-200">
         <span id="cloud-dot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
         <span id="cloud-status-label">線上報名中</span>
       </span>
@@ -116,18 +138,28 @@
   </nav>
 
   <!-- Main Content -->
-  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
-
-    <!-- Notice banner for doc date discrepancy -->
-    <div id="doc-notice" class="mb-6 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-start gap-3 text-sm text-amber-900 no-print">
-      <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
-      <div class="flex-1">
-        <span class="font-semibold">公文資訊核對提醒：</span>
-        原文件內出現年份與日期不一致處（課程表為 <strong>116年度</strong>、場地頁為 <strong>7月18日（星期六）</strong>、報名表標題為 <strong>113年</strong>、報名截止日為 <strong>1月20日</strong>）。本系統暫依「116年度」製作，建議主辦單位對外發布前再次確認。
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-5 sm:py-7">
+    <!-- Senior-Friendly Accessibility Bar -->
+    <div class="mb-5 bg-white rounded-2xl border border-slate-200 shadow-sm px-3.5 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5 no-print">
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <span class="text-xs sm:text-sm font-bold text-slate-700 mr-1 inline-flex items-center gap-1">
+          <i data-lucide="type" class="w-4 h-4 text-teal-700"></i>
+          字體大小：
+        </span>
+        <button type="button" data-font="md" class="font-size-btn a11y-btn-active px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold transition">標準</button>
+        <button type="button" data-font="lg" class="font-size-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">大字</button>
+        <button type="button" data-font="xl" class="font-size-btn px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">特大</button>
       </div>
-      <button type="button" id="dismiss-notice-btn" class="text-amber-600 hover:text-amber-900 p-1 rounded-md" aria-label="關閉提醒">
-        <i data-lucide="x" class="w-4 h-4"></i>
-      </button>
+      <div class="flex items-center gap-2">
+        <button type="button" id="toggle-contrast-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition">
+          <i data-lucide="contrast" class="w-4 h-4"></i>
+          高對比
+        </button>
+        <button type="button" id="speak-guide-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-teal-200 bg-teal-50 text-xs sm:text-sm font-semibold text-teal-800 hover:bg-teal-100 transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span id="speak-guide-label">語音說明</span>
+        </button>
+      </div>
     </div>
 
     <!-- TAB 1: Registration Form -->
@@ -151,7 +183,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label for="unit-district" class="block text-sm font-medium text-slate-700 mb-1">所屬區會 <span class="text-rose-500">*</span></label>
-                <select id="unit-district" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition">
+                <select id="unit-district" class="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition">
                   <option value="">請選擇區會</option>
                   <option value="台北區會">台北區會（19社）</option>
                   <option value="桃園區會">桃園區會（21社）</option>
@@ -161,14 +193,14 @@
               </div>
               <div>
                 <label for="unit-select" class="block text-sm font-medium text-slate-700 mb-1">選擇社名 <span class="text-rose-500">*</span></label>
-                <select id="unit-select" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition">
+                <select id="unit-select" class="w-full min-h-[46px] rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition">
                   <option value="">請先選擇區會或輸入社號</option>
                 </select>
                 <p id="err-unit-name" class="text-xs text-rose-600 mt-1 hidden"></p>
               </div>
               <div>
                 <label for="unit-code" class="block text-sm font-medium text-slate-700 mb-1">社號（可輸入自動帶入） <span class="text-rose-500">*</span></label>
-                <input type="text" id="unit-code" placeholder="例：1501" maxlength="6" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" />
+                <input type="text" id="unit-code" inputmode="numeric" placeholder="例：1501" maxlength="6" class="w-full min-h-[46px] rounded-xl border border-slate-300 px-3.5 py-2.5 text-base font-mono focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" />
                 <p id="err-unit-code" class="text-xs text-rose-600 mt-1 hidden"></p>
               </div>
             </div>
@@ -217,12 +249,9 @@
                 </div>
               </div>
 
-              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 leading-relaxed">
-                <div class="font-semibold text-slate-800 mb-1 flex items-center gap-1.5">
-                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
-                  報名送出提醒
-                </div>
-                報名截止日：請於 <strong>1月20日</strong> 前將報名表 LINE 至區會，俾利彙整名單完成報名事宜。送出後本系統會立即產生便於貼上的 LINE 文字格式。
+              <div class="bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 text-sm text-amber-900 flex items-center gap-2">
+                <i data-lucide="calendar-clock" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                <span>報名截止日：<strong>1月20日</strong></span>
               </div>
             </div>
           </div>
@@ -233,7 +262,7 @@
               <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
               清空表單
             </button>
-            <button type="submit" id="submit-btn" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed">
+            <button type="submit" id="submit-btn" class="inline-flex items-center justify-center gap-2 min-h-[50px] px-7 py-3 rounded-xl text-base font-bold text-white bg-teal-700 hover:bg-teal-800 shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed">
               <i data-lucide="send" class="w-4 h-4"></i>
               <span id="submit-btn-text">送出報名表</span>
             </button>
@@ -1016,11 +1045,11 @@ function doPost(e) {
             </div>
             <div class="lg:col-span-3">
               <label class="block text-xs font-medium text-slate-600 mb-1">聯絡電話</label>
-              <input type="tel" data-field="phone" data-id="${esc(row.id)}" value="${esc(row.phone)}" placeholder="例：0912-345-678" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+              <input type="tel" inputmode="tel" data-field="phone" data-id="${esc(row.id)}" value="${esc(row.phone)}" placeholder="例：0912-345-678" class="w-full min-h-[44px] rounded-lg border border-slate-300 bg-white px-3 py-2 text-base focus:outline-none focus:ring-2 focus:ring-teal-500" />
             </div>
-            <div class="lg:col-span-2 flex items-center h-9">
-              <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm font-medium text-slate-700">
-                <input type="checkbox" data-field="vegetarian" data-id="${esc(row.id)}" ${row.vegetarian ? 'checked' : ''} class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500" />
+            <div class="lg:col-span-2 flex items-center">
+              <label class="w-full min-h-[44px] px-3 rounded-lg border border-slate-300 bg-white hover:bg-emerald-50 inline-flex items-center justify-center sm:justify-start gap-2 cursor-pointer select-none text-sm font-semibold text-slate-800 transition">
+                <input type="checkbox" data-field="vegetarian" data-id="${esc(row.id)}" ${row.vegetarian ? 'checked' : ''} class="w-5 h-5 rounded border-slate-400 text-teal-600 focus:ring-teal-500" />
                 <span>素食（V）</span>
               </label>
             </div>
@@ -1638,9 +1667,6 @@ function doPost(e) {
     });
 
     document.getElementById('go-to-form-btn').addEventListener('click', () => switchTab('form'));
-    document.getElementById('dismiss-notice-btn').addEventListener('click', () => {
-      document.getElementById('doc-notice').classList.add('hidden');
-    });
 
     // Nav tabs click
     document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -1757,7 +1783,81 @@ function doPost(e) {
       showToast('已重新鎖定管理名單', 'info');
     });
 
+    // Senior-friendly accessibility controls
+    const A11Y_FONT_KEY = 'cu_seminar_a11y_font';
+    const A11Y_CONTRAST_KEY = 'cu_seminar_a11y_contrast';
+    let isSpeaking = false;
+
+    function applyFontSize(mode) {
+      const htmlEl = document.documentElement;
+      htmlEl.classList.remove('font-lg', 'font-xl');
+      if (mode === 'lg') htmlEl.classList.add('font-lg');
+      if (mode === 'xl') htmlEl.classList.add('font-xl');
+      document.querySelectorAll('.font-size-btn').forEach(btn => {
+        const active = btn.dataset.font === mode;
+        btn.classList.toggle('a11y-btn-active', active);
+        btn.classList.toggle('text-slate-700', !active);
+      });
+      try { localStorage.setItem(A11Y_FONT_KEY, mode); } catch (e) {}
+    }
+
+    function applyContrast(enabled) {
+      document.body.classList.toggle('high-contrast', enabled);
+      const btn = document.getElementById('toggle-contrast-btn');
+      btn.classList.toggle('a11y-btn-active', enabled);
+      btn.classList.toggle('text-slate-700', !enabled);
+      try { localStorage.setItem(A11Y_CONTRAST_KEY, enabled ? '1' : '0'); } catch (e) {}
+    }
+
+    document.querySelectorAll('.font-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyFontSize(btn.dataset.font);
+        showToast(btn.dataset.font === 'md' ? '已切換為標準字體' : btn.dataset.font === 'lg' ? '已切換為大字模式' : '已切換為特大字模式', 'info');
+      });
+    });
+
+    document.getElementById('toggle-contrast-btn').addEventListener('click', () => {
+      const next = !document.body.classList.contains('high-contrast');
+      applyContrast(next);
+      showToast(next ? '已開啟高對比模式' : '已關閉高對比模式', 'info');
+    });
+
+    document.getElementById('speak-guide-btn').addEventListener('click', () => {
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音朗讀功能', 'error');
+        return;
+      }
+      const label = document.getElementById('speak-guide-label');
+      if (isSpeaking) {
+        window.speechSynthesis.cancel();
+        isSpeaking = false;
+        label.textContent = '語音說明';
+        return;
+      }
+      const msg = new SpeechSynthesisUtterance(
+        '歡迎使用 116 年度儲蓄互助社理事長研習會北區線上報名系統。活動日期為 7 月 18 日星期六，時間早上 8 點 10 分到中午 12 點，地點在桃園市桃園區民生路 650 號勞工教育大樓。報名截止日為 1 月 20 日。請先選擇您的所屬區會與社名，或直接輸入 4 碼社號，系統會自動帶入。填寫姓名與電話後，若有素食需求請勾選素食，最後按下送出報名表即可完成。'
+      );
+      msg.lang = 'zh-TW';
+      msg.rate = 0.92;
+      msg.onend = () => {
+        isSpeaking = false;
+        label.textContent = '語音說明';
+      };
+      msg.onerror = () => {
+        isSpeaking = false;
+        label.textContent = '語音說明';
+      };
+      window.speechSynthesis.cancel();
+      isSpeaking = true;
+      label.textContent = '停止朗讀';
+      window.speechSynthesis.speak(msg);
+    });
+
     // Init
+    try {
+      applyFontSize(localStorage.getItem(A11Y_FONT_KEY) || 'md');
+      applyContrast(localStorage.getItem(A11Y_CONTRAST_KEY) === '1');
+    } catch (e) {}
     loadRegistrations();
     loadGasUrl();
     updateCloudUI();
