@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>116年度儲蓄互助社理事長研習會｜北區報名系統</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap');
+    body {
+      font-family: 'Noto Sans TC', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f4f7f8;
+      color: #1e293b;
+    }
+    .tab-active {
+      background-color: #0f766e;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 118, 110, 0.25);
+    }
+    .tab-inactive {
+      color: #475569;
+    }
+    .tab-inactive:hover {
+      background-color: #e2e8f0;
+      color: #0f172a;
+    }
+    .fade-in {
+      animation: fadeIn 0.22s ease-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .sig-canvas {
+      touch-action: none;
+      cursor: crosshair;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+      .print-card { box-shadow: none !important; border: 1px solid #cbd5e1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Header -->
+  <header class="bg-gradient-to-br from-teal-900 via-teal-800 to-slate-900 text-white shadow-md no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-7">
+      <div class="flex flex-wrap items-center gap-2 mb-3">
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-teal-500/25 text-teal-100 border border-teal-400/30">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          北區（台北、桃園、新竹）
+        </span>
+        <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-400/20 text-amber-200 border border-amber-300/30">
+          <i data-lucide="calendar-clock" class="w-3.5 h-3.5"></i>
+          1月26日（星期五）前截止
+        </span>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">116年度儲蓄互助社理事長研習會</h1>
+      <p class="text-teal-100/90 mt-1.5 text-sm sm:text-base">線上報名系統・課程配當表・場地與交通指引</p>
+
+      <div class="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+        <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-2.5 flex items-center gap-3 border border-white/10">
+          <i data-lucide="calendar" class="w-5 h-5 text-amber-300 shrink-0"></i>
+          <div>
+            <div class="text-teal-200 text-xs">活動日期</div>
+            <div class="font-semibold">7月18日（星期六）</div>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-2.5 flex items-center gap-3 border border-white/10">
+          <i data-lucide="clock" class="w-5 h-5 text-amber-300 shrink-0"></i>
+          <div>
+            <div class="text-teal-200 text-xs">研習時間</div>
+            <div class="font-semibold">08:10～12:00</div>
+          </div>
+        </div>
+        <div class="bg-white/10 backdrop-blur rounded-xl px-4 py-2.5 flex items-center gap-3 border border-white/10">
+          <i data-lucide="building-2" class="w-5 h-5 text-amber-300 shrink-0"></i>
+          <div>
+            <div class="text-teal-200 text-xs">研習地點</div>
+            <div class="font-semibold">勞工教育大樓（桃園區民生路650號）</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Navigation Tabs -->
+  <nav class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button type="button" data-tab="form" class="tab-btn tab-active inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition">
+          <i data-lucide="clipboard-edit" class="w-4 h-4"></i>
+          線上報名
+        </button>
+        <button type="button" data-tab="list" class="tab-btn tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition">
+          <i data-lucide="users" class="w-4 h-4"></i>
+          報名名單
+          <span id="nav-count-badge" class="ml-0.5 px-1.5 py-0.5 rounded-full text-xs bg-slate-200 text-slate-700 font-semibold">0</span>
+        </button>
+        <button type="button" data-tab="schedule" class="tab-btn tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition">
+          <i data-lucide="list-ordered" class="w-4 h-4"></i>
+          課程配當表
+        </button>
+        <button type="button" data-tab="venue" class="tab-btn tab-inactive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-sm font-medium transition">
+          <i data-lucide="navigation" class="w-4 h-4"></i>
+          場地與交通
+        </button>
+      </div>
+      <button type="button" id="open-cloud-modal-nav" class="shrink-0 inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full text-xs font-medium border transition bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100">
+        <span id="cloud-dot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+        <span id="cloud-status-label">本機模式</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Notice banner for doc date discrepancy -->
+    <div id="doc-notice" class="mb-6 bg-amber-50 border border-amber-200 rounded-xl px-4 py-3 flex items-start gap-3 text-sm text-amber-900 no-print">
+      <i data-lucide="info" class="w-5 h-5 text-amber-600 shrink-0 mt-0.5"></i>
+      <div class="flex-1">
+        <span class="font-semibold">公文資訊核對提醒：</span>
+        原文件內出現年份與日期不一致處（課程表為 <strong>116年度</strong>、場地頁為 <strong>7月18日（星期六）</strong>、報名表標題為 <strong>113年</strong>、報名截止日為 <strong>1月26日（星期五）</strong>）。本系統暫依「116年度」製作，建議主辦單位對外發布前再次確認。
+      </div>
+      <button type="button" id="dismiss-notice-btn" class="text-amber-600 hover:text-amber-900 p-1 rounded-md" aria-label="關閉提醒">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+    </div>
+
+    <!-- TAB 1: Registration Form -->
+    <section id="panel-form" class="tab-panel fade-in">
+      <form id="registration-form" novalidate class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden print-card">
+        <div class="px-5 sm:px-7 py-5 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">「儲蓄互助社理事長研習會」報名表</h2>
+            <p class="text-sm text-slate-500 mt-0.5">填寫完成送出後，可一鍵複製文字傳送至區會 LINE 彙整。</p>
+          </div>
+          <span class="text-xs font-medium text-teal-700 bg-teal-50 border border-teal-200 px-3 py-1 rounded-full self-start sm:self-center">北區（台北、桃園、新竹）</span>
+        </div>
+
+        <div class="p-5 sm:p-7 space-y-7">
+          <!-- Unit Info -->
+          <div>
+            <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider mb-3 flex items-center gap-2">
+              <span class="w-1.5 h-4 bg-teal-600 rounded-full inline-block"></span>
+              互助社基本資料
+            </h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="unit-code" class="block text-sm font-medium text-slate-700 mb-1">社號 <span class="text-rose-500">*</span></label>
+                <input type="text" id="unit-code" placeholder="例：0123" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" />
+                <p id="err-unit-code" class="text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+              <div>
+                <label for="unit-name" class="block text-sm font-medium text-slate-700 mb-1">社名 <span class="text-rose-500">*</span></label>
+                <div class="flex items-stretch">
+                  <input type="text" id="unit-name" placeholder="例：桃園" class="flex-1 min-w-0 rounded-l-xl border border-r-0 border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition" />
+                  <span class="inline-flex items-center px-3 rounded-r-xl border border-slate-300 bg-slate-100 text-slate-600 text-sm font-medium whitespace-nowrap">儲蓄互助社</span>
+                </div>
+                <p id="err-unit-name" class="text-xs text-rose-600 mt-1 hidden"></p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Participants -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-bold text-slate-700 uppercase tracking-wider flex items-center gap-2">
+                <span class="w-1.5 h-4 bg-teal-600 rounded-full inline-block"></span>
+                報名人員明細
+              </h3>
+              <button type="button" id="add-participant-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition">
+                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                新增人員
+              </button>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">預設提供「理事長」與「副理事長」兩列欄位；至少須填寫一位報名人員完整資料，素食者請勾選。</p>
+
+            <div id="participants-container" class="space-y-3"></div>
+            <p id="err-participants" class="text-xs text-rose-600 mt-2 hidden"></p>
+          </div>
+
+          <!-- Chair Signature & Date -->
+          <div class="pt-4 border-t border-slate-200 grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div>
+              <label for="chair-name" class="block text-sm font-medium text-slate-700 mb-1">理事長姓名（簽章確認） <span class="text-rose-500">*</span></label>
+              <input type="text" id="chair-name" placeholder="請輸入理事長姓名" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition mb-3" />
+              <p id="err-chair-name" class="text-xs text-rose-600 -mt-2 mb-2 hidden"></p>
+
+              <div class="flex items-center justify-between mb-1">
+                <span class="text-xs font-medium text-slate-500">手寫電子簽名（選填，可用滑鼠或手指簽署）</span>
+                <button type="button" id="clear-sig-btn" class="text-xs text-teal-700 hover:underline font-medium">清除重簽</button>
+              </div>
+              <div class="border border-dashed border-slate-300 rounded-xl bg-slate-50 overflow-hidden">
+                <canvas id="signature-pad" class="w-full h-28 sig-canvas block"></canvas>
+              </div>
+            </div>
+
+            <div class="flex flex-col justify-between gap-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-2">填表日期（民國）</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <div class="flex items-center">
+                    <span class="text-xs text-slate-500 mr-1.5 whitespace-nowrap">民國</span>
+                    <input type="number" id="roc-year" value="116" min="100" max="150" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    <span class="text-xs text-slate-500 ml-1">年</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="number" id="roc-month" value="1" min="1" max="12" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    <span class="text-xs text-slate-500 ml-1">月</span>
+                  </div>
+                  <div class="flex items-center">
+                    <input type="number" id="roc-day" value="1" min="1" max="31" class="w-full rounded-lg border border-slate-300 px-2.5 py-2 text-sm text-center focus:outline-none focus:ring-2 focus:ring-teal-500" />
+                    <span class="text-xs text-slate-500 ml-1">日</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600 leading-relaxed">
+                <div class="font-semibold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600"></i>
+                  報名送出提醒
+                </div>
+                報名截止日：請於 <strong>1月26日（星期五）</strong> 前將報名表 LINE 至區會，俾利彙整名單完成報名事宜。送出後本系統會立即產生便於貼上的 LINE 文字格式。
+              </div>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="pt-4 border-t border-slate-200 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+            <button type="button" id="reset-form-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-sm font-medium text-slate-600 bg-slate-100 hover:bg-slate-200 transition">
+              <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              清空表單
+            </button>
+            <button type="submit" id="submit-btn" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 shadow-sm transition disabled:opacity-60 disabled:cursor-not-allowed">
+              <i data-lucide="send" class="w-4 h-4"></i>
+              <span id="submit-btn-text">送出報名表</span>
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- TAB 2: Registration List / Management -->
+    <section id="panel-list" class="tab-panel hidden fade-in space-y-5">
+      <!-- KPI Row -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">已報名社數</div>
+          <div id="kpi-units" class="text-2xl font-bold text-slate-900 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">總報名人數</div>
+          <div id="kpi-total" class="text-2xl font-bold text-teal-700 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">素食人數（打 V）</div>
+          <div id="kpi-veg" class="text-2xl font-bold text-emerald-600 mt-1">0</div>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
+          <div class="text-xs font-medium text-slate-500">葷食人數</div>
+          <div id="kpi-nonveg" class="text-2xl font-bold text-slate-700 mt-1">0</div>
+        </div>
+      </div>
+
+      <!-- Cloud Backend Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm px-4 sm:px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 no-print">
+        <div class="flex items-start sm:items-center gap-2.5 text-sm">
+          <span class="w-8 h-8 rounded-lg bg-teal-50 text-teal-700 flex items-center justify-center shrink-0">
+            <i data-lucide="cloud" class="w-4 h-4"></i>
+          </span>
+          <div>
+            <div class="font-semibold text-slate-800 flex items-center gap-2">
+              Google 試算表雲端後臺
+              <span id="cloud-bar-badge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600">未設定</span>
+            </div>
+            <div id="cloud-bar-desc" class="text-xs text-slate-500">串接 Google Apps Script 後，各社填寫資料將自動集中寫入同一份試算表。</div>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" id="sync-cloud-btn" class="hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition">
+            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+            從雲端同步
+          </button>
+          <button type="button" id="open-cloud-modal-btn" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-white bg-teal-700 hover:bg-teal-800 transition">
+            <i data-lucide="settings" class="w-3.5 h-3.5"></i>
+            雲端後臺設定
+          </button>
+        </div>
+      </div>
+
+      <!-- Toolbar & Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-card">
+        <div class="p-4 sm:p-5 border-b border-slate-200 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 no-print">
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 flex-1">
+            <div class="relative flex-1 max-w-sm">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input type="text" id="search-input" placeholder="搜尋社號、社名、姓名或電話..." class="w-full pl-9 pr-3 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <select id="diet-filter" class="rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-teal-500">
+              <option value="all">全部飲食</option>
+              <option value="veg">僅看素食</option>
+              <option value="nonveg">僅看葷食</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" id="copy-all-line-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-emerald-800 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              複製 LINE 彙整
+            </button>
+            <button type="button" id="export-csv-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-teal-800 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition">
+              <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              匯出 CSV
+            </button>
+            <button type="button" id="print-list-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 border border-slate-200 transition">
+              <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+              列印名單
+            </button>
+            <button type="button" id="clear-all-btn" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              清空紀錄
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-slate-600 text-xs font-semibold border-b border-slate-200">
+              <tr>
+                <th class="px-4 py-3 whitespace-nowrap">社號</th>
+                <th class="px-4 py-3 whitespace-nowrap">社名</th>
+                <th class="px-4 py-3 whitespace-nowrap">姓名</th>
+                <th class="px-4 py-3 whitespace-nowrap">性別</th>
+                <th class="px-4 py-3 whitespace-nowrap">職稱</th>
+                <th class="px-4 py-3 whitespace-nowrap">聯絡電話</th>
+                <th class="px-4 py-3 whitespace-nowrap text-center">素食</th>
+                <th class="px-4 py-3 whitespace-nowrap">填表日期</th>
+                <th class="px-4 py-3 whitespace-nowrap text-right no-print">操作</th>
+              </tr>
+            </thead>
+            <tbody id="registration-table-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-list-state" class="py-12 px-4 text-center">
+          <div class="w-12 h-12 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+            <i data-lucide="inbox" class="w-6 h-6"></i>
+          </div>
+          <p class="text-slate-700 font-medium">目前尚無報名紀錄</p>
+          <p class="text-xs text-slate-500 mt-1">請切換至「線上報名」填寫並送出報名表，紀錄會儲存在本機瀏覽器中。</p>
+          <button type="button" id="go-to-form-btn" class="mt-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium text-white bg-teal-700 hover:bg-teal-800 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>
+            前往填寫報名表
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Course Schedule -->
+    <section id="panel-schedule" class="tab-panel hidden fade-in">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden print-card">
+        <div class="px-5 sm:px-7 py-5 bg-slate-50 border-b border-slate-200 flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">116年度儲蓄互助社理事長研習會課程配當表</h2>
+            <p class="text-sm text-slate-500 mt-0.5">總時數約 3 小時 50 分鐘（含報到與閉幕式）</p>
+          </div>
+          <span class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-amber-50 text-amber-800 border border-amber-200">
+            <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+            08:10～12:00
+          </span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-amber-50/80 text-amber-950 border-b border-amber-200/70">
+              <tr>
+                <th class="px-5 py-3.5 font-bold text-center w-20">單元</th>
+                <th class="px-5 py-3.5 font-bold text-center w-36">時 間</th>
+                <th class="px-5 py-3.5 font-bold">課程內容</th>
+                <th class="px-5 py-3.5 font-bold text-center w-28">活動方式</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50 transition">
+                <td class="px-5 py-4 text-center text-slate-400">—</td>
+                <td class="px-5 py-4 text-center font-mono font-medium text-slate-700 whitespace-nowrap">08:10～08:30</td>
+                <td class="px-5 py-4 font-semibold text-slate-900">報 到</td>
+                <td class="px-5 py-4 text-center text-slate-400">—</td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition">
+                <td class="px-5 py-4 text-center text-slate-400">—</td>
+                <td class="px-5 py-4 text-center font-mono font-medium text-slate-700 whitespace-nowrap">08:30～08:50</td>
+                <td class="px-5 py-4 font-semibold text-slate-900">開幕式 / 單元課程介紹</td>
+                <td class="px-5 py-4 text-center text-slate-400">—</td>
+              </tr>
+              <tr class="bg-teal-50/40 hover:bg-teal-50/70 transition">
+                <td class="px-5 py-4 text-center font-bold text-teal-800">壹</td>
+                <td class="px-5 py-4 text-center font-mono font-medium text-teal-900 whitespace-nowrap">08:50～09:50</td>
+                <td class="px-5 py-4 font-bold text-teal-950">理事長職責</td>
+                <td class="px-5 py-4 text-center">
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800">講 演</span>
+                </td>
+              </tr>
+              <tr class="bg-teal-50/40 hover:bg-teal-50/70 transition">
+                <td class="px-5 py-4 text-center font-bold text-teal-800">貳</td>
+                <td class="px-5 py-4 text-center font-mono font-medium text-teal-900 whitespace-nowrap">10:00～11:40</td>
+                <td class="px-5 py-4 font-bold text-teal-950">如何閱讀財務報表</td>
+                <td class="px-5 py-4 text-center">
+                  <span class="inline-flex px-2.5 py-0.5 rounded-full text-xs font-semibold bg-teal-100 text-teal-800">講 演</span>
+                </td>
+              </tr>
+              <tr class="hover:bg-slate-50 transition">
+                <td class="px-5 py-4 text-center text-slate-400">—</td>
+                <td class="px-5 py-4 text-center font-mono font-medium text-slate-700 whitespace-nowrap">11:40～12:00</td>
+                <td class="px-5 py-4 font-semibold text-slate-900">綜合討論 / 閉幕式</td>
+                <td class="px-5 py-4 text-center text-slate-400">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Venue & Traffic -->
+    <section id="panel-venue" class="tab-panel hidden fade-in space-y-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-5 border-b border-slate-200">
+          <div>
+            <span class="text-xs font-semibold text-teal-700 bg-teal-50 border border-teal-200 px-2.5 py-0.5 rounded-full">北區（台北、桃園、新竹）</span>
+            <h2 class="text-xl font-bold text-slate-900 mt-2">【勞工教育大樓】</h2>
+            <p class="text-slate-600 mt-1 flex items-center gap-1.5 text-sm">
+              <i data-lucide="map-pin" class="w-4 h-4 text-teal-600 shrink-0"></i>
+              330 桃園市桃園區民生路 650 號
+            </p>
+          </div>
+          <a href="https://www.google.com/maps/search/?api=1&query=330%E6%A1%83%E5%9C%92%E5%B8%82%E6%A1%83%E5%9C%92%E5%8D%80%E6%B0%91%E7%94%9F%E8%B7%AF650%E8%99%9F" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 shadow-sm transition shrink-0">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+            開啟 Google 地圖
+          </a>
+        </div>
+
+        <h3 class="text-base font-bold text-slate-900 mt-6 mb-4 flex items-center gap-2">
+          <i data-lucide="route" class="w-5 h-5 text-teal-600"></i>
+          交通資訊
+        </h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="flex items-center gap-2 font-bold text-slate-900 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center">
+                <i data-lucide="train-front" class="w-4 h-4"></i>
+              </span>
+              台鐵
+            </div>
+            <ul class="space-y-2 text-sm text-slate-700 leading-relaxed list-disc pl-5">
+              <li>桃園火車站步行約 2 分鐘至今日飯店 → 搭乘桃園客運 <strong>5014</strong> 號公車 → 捷運山鼻站上車 → 臺灣菸酒公司站下車 → 步行約 1 分鐘 → 勞教大樓。</li>
+              <li>今日飯店搭乘指南客運 <strong>106</strong> 號公車 → 臺灣菸酒公司站下車 → 步行約 1 分鐘 → 勞教大樓。</li>
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="flex items-center gap-2 font-bold text-slate-900 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center">
+                <i data-lucide="zap" class="w-4 h-4"></i>
+              </span>
+              高鐵
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              由高鐵桃園站搭公車今日飯店搭乘指南客運 <strong>106</strong> 號公車 → 臺灣菸酒公司站下車 → 步行約 1 分鐘 → 勞教大樓。
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="flex items-center gap-2 font-bold text-slate-900 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center">
+                <i data-lucide="bus" class="w-4 h-4"></i>
+              </span>
+              公車
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              搭車至桃園火車站 → 走萬壽路三段往大同路前進 → 走重慶路 → 在復興路右轉 → 於今日飯店可選擇搭乘 <strong>106、5014、5016、5059</strong> 號公車或客運於北門口下車 → 往西北走民生路朝北興街步行約 450 公尺。
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4">
+            <div class="flex items-center gap-2 font-bold text-slate-900 mb-2">
+              <span class="w-7 h-7 rounded-lg bg-slate-200 text-slate-700 flex items-center justify-center">
+                <i data-lucide="car" class="w-4 h-4"></i>
+              </span>
+              自行開車
+            </div>
+            <p class="text-sm text-slate-700 leading-relaxed">
+              國道一號於 <strong>49-桃園</strong> 號出口下交流道，往桃園方向行駛 → 走台 4 線高架 / 新南路二段 / 台 4 線 → 經過五洲鋁門窗（道路右側）後靠右行駛 → 於民生路左轉 → 持續直行。
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Confirmation Modal -->
+  <div id="success-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full overflow-hidden fade-in">
+      <div class="bg-teal-700 text-white px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="check-circle-2" class="w-6 h-6 text-emerald-300"></i>
+          <h3 class="text-lg font-bold">報名資料已送出</h3>
+        </div>
+        <button type="button" id="close-modal-btn" class="text-teal-100 hover:text-white p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <p id="modal-sync-status" class="text-xs font-medium px-3 py-2 rounded-lg bg-slate-100 text-slate-700"></p>
+        <p class="text-sm text-slate-600">你也可以複製下方彙整文字，於 <strong>1月26日（星期五）</strong> 前透過 LINE 傳送至區會留存確認。</p>
+        <pre id="modal-line-text" class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs sm:text-sm text-slate-800 whitespace-pre-wrap font-mono leading-relaxed max-h-60 overflow-y-auto"></pre>
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+          <button type="button" id="modal-copy-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-700 transition">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+            複製 LINE 文字
+          </button>
+          <button type="button" id="modal-view-list-btn" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
+            <i data-lucide="users" class="w-4 h-4"></i>
+            查看報名名單
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Confirm Delete Modal -->
+  <div id="confirm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 fade-in">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-10 h-10 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <h3 id="confirm-title" class="text-base font-bold text-slate-900">確認刪除</h3>
+      </div>
+      <p id="confirm-message" class="text-sm text-slate-600 mb-5"></p>
+      <div class="flex justify-end gap-2.5">
+        <button type="button" id="confirm-cancel-btn" class="px-4 py-2 rounded-lg text-sm font-medium text-slate-700 bg-slate-100 hover:bg-slate-200 transition">取消</button>
+        <button type="button" id="confirm-ok-btn" class="px-4 py-2 rounded-lg text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700 transition">確定刪除</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cloud Setup Modal -->
+  <div id="cloud-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full max-h-[90vh] flex flex-col overflow-hidden fade-in">
+      <div class="bg-slate-900 text-white px-6 py-4 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i data-lucide="cloud" class="w-5 h-5 text-teal-400"></i>
+          <h3 class="text-base sm:text-lg font-bold">串接免費雲端後臺（Google 試算表）</h3>
+        </div>
+        <button type="button" id="close-cloud-modal-btn" class="text-slate-300 hover:text-white p-1 rounded-lg">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm">
+        <div>
+          <label for="gas-url-input" class="block text-sm font-semibold text-slate-800 mb-1">Google Apps Script 網頁應用程式網址</label>
+          <p class="text-xs text-slate-500 mb-2">部署完成後會取得 <code class="bg-slate-100 px-1 rounded">https://script.google.com/macros/s/.../exec</code> 網址，貼上並儲存即可啟用雲端自動寫入與同步。</p>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input type="url" id="gas-url-input" placeholder="https://script.google.com/macros/s/....../exec" class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            <button type="button" id="save-gas-url-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-teal-700 hover:bg-teal-800 transition shrink-0">
+              儲存並連線
+            </button>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 mt-2.5">
+            <button type="button" id="test-gas-url-btn" class="text-xs font-semibold text-teal-700 hover:underline">測試連線</button>
+            <button type="button" id="disconnect-gas-btn" class="text-xs font-semibold text-rose-600 hover:underline hidden">解除雲端串接</button>
+            <span id="cloud-test-msg" class="text-xs text-slate-500"></span>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-200 pt-4">
+          <div class="font-semibold text-slate-800 mb-2">3 步驟完成免費後臺設定</div>
+          <ol class="list-decimal pl-5 space-y-1.5 text-xs text-slate-600 leading-relaxed">
+            <li>新增一份空白 <strong>Google 試算表</strong>，點選上方選單「<strong>擴充功能 → Apps Script</strong>」。</li>
+            <li>清除編輯器原有程式碼，複製貼上下方的 <strong>Code.gs</strong> 程式碼並按儲存。</li>
+            <li>點右上角「<strong>部署 → 新增部署作業</strong>」，類型選「<strong>網頁應用程式</strong>」，執行身分選「<strong>我</strong>」、誰可以存取選「<strong>所有人</strong>」，完成授權後複製產生的網址貼回上方欄位。</li>
+          </ol>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-bold text-slate-700">Code.gs（Google Apps Script 程式碼）</span>
+            <button type="button" id="copy-gas-code-btn" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md text-xs font-semibold text-teal-700 bg-teal-50 hover:bg-teal-100 border border-teal-200 transition">
+              <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+              複製程式碼
+            </button>
+          </div>
+          <pre id="gas-code-block" class="bg-slate-900 text-slate-100 rounded-xl p-4 text-xs font-mono overflow-x-auto leading-relaxed max-h-60 overflow-y-auto"></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="app-footer" class="py-6 text-center text-xs text-slate-400 no-print">
+    116年度儲蓄互助社理事長研習會（北區）報名系統・資料暫存於本機瀏覽器
+  </footer>
+
+  <script>
+    const STORAGE_KEY = 'cu_chair_seminar_116_north_registrations';
+    const GAS_URL_KEY = 'cu_chair_seminar_116_north_gas_url';
+    const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbyilQDFORZd3FpVW5TlECuLI7kOXEqeL5zb5c-g_uPiu75R_esyW4g84YF2pEkqH3Bc/exec';
+    let registrations = [];
+    let gasUrl = DEFAULT_GAS_URL;
+
+    const GAS_CODE = `const SHEET_NAME = '報名名單';
+const HEADERS = ['報名ID', '社號', '社名', '姓名', '性別', '職稱', '聯絡電話', '素食', '理事長', '填表日期', '送出時間'];
+
+function getSheet() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow(HEADERS);
+  }
+  return sheet;
+}
+
+function doGet() {
+  const sheet = getSheet();
+  const data = sheet.getDataRange().getValues();
+  const rows = [];
+  for (let i = 1; i < data.length; i++) {
+    const r = data[i];
+    if (!r[1] && !r[3]) continue;
+    rows.push({
+      id: String(r[0] || ('sheet_' + i)),
+      unitCode: String(r[1] || ''),
+      unitName: String(r[2] || '').replace(/儲蓄互助社$/, ''),
+      name: String(r[3] || ''),
+      gender: String(r[4] || ''),
+      title: String(r[5] || ''),
+      phone: String(r[6] || ''),
+      vegetarian: String(r[7] || '').toUpperCase() === 'V',
+      chairName: String(r[8] || ''),
+      rocDate: String(r[9] || ''),
+      submittedAt: String(r[10] || '')
+    });
+  }
+  return ContentService
+    .createTextOutput(JSON.stringify({ ok: true, rows }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function doPost(e) {
+  try {
+    const payload = JSON.parse(e.postData.contents);
+    const sheet = getSheet();
+    const record = payload.record;
+    if (record && Array.isArray(record.participants)) {
+      record.participants.forEach(p => {
+        sheet.appendRow([
+          record.id,
+          record.unitCode,
+          record.unitName + '儲蓄互助社',
+          p.name,
+          p.gender || '',
+          p.title || '',
+          "'" + (p.phone || ''),
+          p.vegetarian ? 'V' : '',
+          record.chairName,
+          record.rocDate,
+          record.submittedAt
+        ]);
+      });
+    }
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+    function loadGasUrl() {
+      try {
+        const saved = (localStorage.getItem(GAS_URL_KEY) || '').trim();
+        gasUrl = saved || DEFAULT_GAS_URL;
+      } catch (e) {
+        gasUrl = DEFAULT_GAS_URL;
+      }
+    }
+
+    function saveGasUrl(url) {
+      gasUrl = (url || '').trim();
+      try {
+        if (gasUrl) localStorage.setItem(GAS_URL_KEY, gasUrl);
+        else localStorage.removeItem(GAS_URL_KEY);
+      } catch (e) {
+        // Ignore storage errors
+      }
+      updateCloudUI();
+    }
+
+    function updateCloudUI() {
+      const dot = document.getElementById('cloud-dot');
+      const label = document.getElementById('cloud-status-label');
+      const badge = document.getElementById('cloud-bar-badge');
+      const desc = document.getElementById('cloud-bar-desc');
+      const syncBtn = document.getElementById('sync-cloud-btn');
+      const disconnectBtn = document.getElementById('disconnect-gas-btn');
+      const footer = document.getElementById('app-footer');
+
+      if (gasUrl) {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        label.textContent = '已串接雲端';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-800';
+        badge.textContent = '已連線';
+        desc.textContent = '報名送出時將自動寫入 Google 試算表，並支援跨裝置同步名單。';
+        syncBtn.classList.remove('hidden');
+        disconnectBtn.classList.remove('hidden');
+        footer.textContent = '116年度儲蓄互助社理事長研習會（北區）報名系統・已串接 Google 試算表雲端後臺';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+        label.textContent = '本機模式';
+        badge.className = 'px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-600';
+        badge.textContent = '未設定';
+        desc.textContent = '串接 Google Apps Script 後，各社填寫資料將自動集中寫入同一份試算表。';
+        syncBtn.classList.add('hidden');
+        disconnectBtn.classList.add('hidden');
+        footer.textContent = '116年度儲蓄互助社理事長研習會（北區）報名系統・資料暫存於本機瀏覽器';
+      }
+    }
+
+    function groupSheetRows(rows) {
+      const map = new Map();
+      rows.forEach(item => {
+        const key = item.id || `${item.unitCode}_${item.rocDate}`;
+        if (!map.has(key)) {
+          map.set(key, {
+            id: key,
+            unitCode: item.unitCode || '',
+            unitName: (item.unitName || '').replace(/儲蓄互助社$/, ''),
+            chairName: item.chairName || '',
+            rocDate: item.rocDate || '',
+            submittedAt: item.submittedAt || '',
+            participants: []
+          });
+        }
+        map.get(key).participants.push({
+          name: item.name || '',
+          gender: item.gender || '',
+          title: item.title || '—',
+          phone: item.phone || '',
+          vegetarian: Boolean(item.vegetarian)
+        });
+      });
+      return Array.from(map.values()).reverse();
+    }
+
+    async function syncFromCloud(showSuccessToast = true) {
+      if (!gasUrl) return false;
+      const syncBtn = document.getElementById('sync-cloud-btn');
+      const prevHtml = syncBtn.innerHTML;
+      syncBtn.disabled = true;
+      syncBtn.textContent = '同步中...';
+      try {
+        const res = await fetch(gasUrl, { method: 'GET' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const json = await res.json();
+        if (!json.ok || !Array.isArray(json.rows)) throw new Error('回傳格式不符');
+        registrations = groupSheetRows(json.rows);
+        saveRegistrations();
+        renderTable();
+        if (showSuccessToast) showToast('已從 Google 試算表同步最新名單');
+        return true;
+      } catch (err) {
+        showToast('雲端同步失敗，請檢查網址或權限設定', 'error');
+        return false;
+      } finally {
+        syncBtn.disabled = false;
+        syncBtn.innerHTML = prevHtml;
+        if (window.lucide && typeof window.lucide.createIcons === 'function') {
+          window.lucide.createIcons();
+        }
+      }
+    }
+    let participantRows = [];
+    let pendingConfirmAction = null;
+    let hasSignature = false;
+
+    // Safe localStorage helpers
+    function loadRegistrations() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) registrations = parsed;
+        }
+      } catch (e) {
+        registrations = [];
+      }
+    }
+
+    function saveRegistrations() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(registrations));
+      } catch (e) {
+        // Ignore storage quota or sandbox errors
+      }
+    }
+
+    // Toast notification
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = type === 'error'
+        ? 'bg-rose-700 text-white'
+        : type === 'info'
+          ? 'bg-slate-800 text-white'
+          : 'bg-teal-700 text-white';
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl shadow-lg text-sm font-medium flex items-center gap-2 fade-in ${colors}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    // Clipboard fallback
+    function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text)
+          .then(() => showToast('已複製到剪貼簿'))
+          .catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製到剪貼簿');
+      } catch (e) {
+        showToast('複製失敗，請手動選取複製', 'error');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // Tab switching
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tabName;
+        btn.classList.toggle('tab-active', active);
+        btn.classList.toggle('tab-inactive', !active);
+      });
+      document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `panel-${tabName}`);
+      });
+      if (tabName === 'list') renderTable();
+      if (tabName === 'form') setTimeout(resizeSignaturePad, 30);
+    }
+
+    // Escape HTML
+    function esc(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Participant row management
+    function createDefaultRows() {
+      participantRows = [
+        { id: 'p_' + Date.now() + '_1', name: '', gender: '', title: '理事長', phone: '', vegetarian: false },
+        { id: 'p_' + Date.now() + '_2', name: '', gender: '', title: '副理事長', phone: '', vegetarian: false }
+      ];
+    }
+
+    function renderParticipants() {
+      const container = document.getElementById('participants-container');
+      container.innerHTML = participantRows.map((row, idx) => `
+        <div class="rounded-xl border border-slate-200 bg-slate-50/60 p-4 transition hover:border-teal-300" data-row-id="${esc(row.id)}">
+          <div class="flex items-center justify-between mb-3">
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-teal-800 bg-teal-100/80 px-2.5 py-0.5 rounded-full">
+              序號 ${idx + 1}
+            </span>
+            ${participantRows.length > 1 ? `
+              <button type="button" data-action="remove" data-id="${esc(row.id)}" class="text-xs text-rose-600 hover:text-rose-800 inline-flex items-center gap-1 font-medium">
+                移除
+              </button>
+            ` : ''}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-medium text-slate-600 mb-1">姓名</label>
+              <input type="text" data-field="name" data-id="${esc(row.id)}" value="${esc(row.name)}" placeholder="輸入姓名" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-medium text-slate-600 mb-1">性別</label>
+              <select data-field="gender" data-id="${esc(row.id)}" class="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                <option value="" ${row.gender === '' ? 'selected' : ''}>請選擇</option>
+                <option value="男" ${row.gender === '男' ? 'selected' : ''}>男</option>
+                <option value="女" ${row.gender === '女' ? 'selected' : ''}>女</option>
+                <option value="其他" ${row.gender === '其他' ? 'selected' : ''}>其他</option>
+              </select>
+            </div>
+            <div class="lg:col-span-2">
+              <label class="block text-xs font-medium text-slate-600 mb-1">職稱</label>
+              <input type="text" data-field="title" data-id="${esc(row.id)}" value="${esc(row.title)}" placeholder="職稱" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div class="lg:col-span-3">
+              <label class="block text-xs font-medium text-slate-600 mb-1">聯絡電話</label>
+              <input type="tel" data-field="phone" data-id="${esc(row.id)}" value="${esc(row.phone)}" placeholder="例：0912-345-678" class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-teal-500" />
+            </div>
+            <div class="lg:col-span-2 flex items-center h-9">
+              <label class="inline-flex items-center gap-2 cursor-pointer select-none text-sm font-medium text-slate-700">
+                <input type="checkbox" data-field="vegetarian" data-id="${esc(row.id)}" ${row.vegetarian ? 'checked' : ''} class="w-4 h-4 rounded border-slate-300 text-teal-600 focus:ring-teal-500" />
+                <span>素食（V）</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Event delegation for participant inputs
+    document.getElementById('participants-container').addEventListener('input', (e) => {
+      const target = e.target;
+      const id = target.dataset.id;
+      const field = target.dataset.field;
+      if (!id || !field) return;
+      const row = participantRows.find(r => r.id === id);
+      if (!row) return;
+      row[field] = target.type === 'checkbox' ? target.checked : target.value;
+    });
+
+    document.getElementById('participants-container').addEventListener('change', (e) => {
+      const target = e.target;
+      const id = target.dataset.id;
+      const field = target.dataset.field;
+      if (!id || !field) return;
+      const row = participantRows.find(r => r.id === id);
+      if (!row) return;
+      row[field] = target.type === 'checkbox' ? target.checked : target.value;
+    });
+
+    document.getElementById('participants-container').addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-action="remove"]');
+      if (!btn) return;
+      const id = btn.dataset.id;
+      if (participantRows.length <= 1) return;
+      participantRows = participantRows.filter(r => r.id !== id);
+      renderParticipants();
+    });
+
+    document.getElementById('add-participant-btn').addEventListener('click', () => {
+      participantRows.push({
+        id: 'p_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        name: '',
+        gender: '',
+        title: '理事',
+        phone: '',
+        vegetarian: false
+      });
+      renderParticipants();
+    });
+
+    // Signature pad
+    const sigCanvas = document.getElementById('signature-pad');
+    const sigCtx = sigCanvas.getContext('2d');
+    let isDrawing = false;
+
+    function resizeSignaturePad() {
+      const rect = sigCanvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const prev = hasSignature ? sigCanvas.toDataURL() : null;
+      const dpr = window.devicePixelRatio || 1;
+      sigCanvas.width = rect.width * dpr;
+      sigCanvas.height = rect.height * dpr;
+      sigCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sigCtx.lineWidth = 2;
+      sigCtx.lineCap = 'round';
+      sigCtx.lineJoin = 'round';
+      sigCtx.strokeStyle = '#0f172a';
+      if (prev) {
+        const img = new Image();
+        img.onload = () => sigCtx.drawImage(img, 0, 0, rect.width, rect.height);
+        img.src = prev;
+      }
+    }
+
+    function getCanvasPoint(e) {
+      const rect = sigCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return { x: clientX - rect.left, y: clientY - rect.top };
+    }
+
+    function startDraw(e) {
+      e.preventDefault();
+      isDrawing = true;
+      const pt = getCanvasPoint(e);
+      sigCtx.beginPath();
+      sigCtx.moveTo(pt.x, pt.y);
+    }
+
+    function moveDraw(e) {
+      if (!isDrawing) return;
+      e.preventDefault();
+      hasSignature = true;
+      const pt = getCanvasPoint(e);
+      sigCtx.lineTo(pt.x, pt.y);
+      sigCtx.stroke();
+    }
+
+    function endDraw() {
+      isDrawing = false;
+    }
+
+    sigCanvas.addEventListener('mousedown', startDraw);
+    sigCanvas.addEventListener('mousemove', moveDraw);
+    window.addEventListener('mouseup', endDraw);
+    sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+    sigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+    window.addEventListener('touchend', endDraw);
+    window.addEventListener('resize', resizeSignaturePad);
+
+    function clearSignature() {
+      const rect = sigCanvas.getBoundingClientRect();
+      sigCtx.clearRect(0, 0, rect.width, rect.height);
+      hasSignature = false;
+    }
+
+    document.getElementById('clear-sig-btn').addEventListener('click', clearSignature);
+
+    // Format LINE message
+    function formatLineMessage(record) {
+      const lines = [
+        '【116年度儲蓄互助社理事長研習會（北區）報名】',
+        `社號：${record.unitCode}`,
+        `社名：${record.unitName}儲蓄互助社`,
+        `理事長：${record.chairName}`,
+        `填表日期：民國 ${record.rocDate}`,
+        '--- 報名人員 ---'
+      ];
+      record.participants.forEach((p, idx) => {
+        lines.push(`${idx + 1}. ${p.name}（${p.gender || '未填'}）｜${p.title || '—'}｜${p.phone}｜${p.vegetarian ? '素食(V)' : '葷食'}`);
+      });
+      return lines.join('\n');
+    }
+
+    // Clear errors helper
+    function clearErrors() {
+      ['err-unit-code', 'err-unit-name', 'err-chair-name', 'err-participants'].forEach(id => {
+        const el = document.getElementById(id);
+        el.textContent = '';
+        el.classList.add('hidden');
+      });
+    }
+
+    function setError(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+
+    // Reset form
+    function resetForm() {
+      document.getElementById('unit-code').value = '';
+      document.getElementById('unit-name').value = '';
+      document.getElementById('chair-name').value = '';
+      clearSignature();
+      clearErrors();
+      createDefaultRows();
+      renderParticipants();
+      setDefaultRocDate();
+    }
+
+    function setDefaultRocDate() {
+      const now = new Date();
+      document.getElementById('roc-year').value = now.getFullYear() - 1911;
+      document.getElementById('roc-month').value = now.getMonth() + 1;
+      document.getElementById('roc-day').value = now.getDate();
+    }
+
+    document.getElementById('reset-form-btn').addEventListener('click', resetForm);
+
+    // Submit form
+    document.getElementById('registration-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearErrors();
+
+      const unitCode = document.getElementById('unit-code').value.trim();
+      const unitName = document.getElementById('unit-name').value.trim().replace(/儲蓄互助社$/, '');
+      const chairName = document.getElementById('chair-name').value.trim();
+      const rocY = document.getElementById('roc-year').value.trim();
+      const rocM = document.getElementById('roc-month').value.trim();
+      const rocD = document.getElementById('roc-day').value.trim();
+
+      let valid = true;
+      if (!unitCode) {
+        setError('err-unit-code', '請輸入社號');
+        valid = false;
+      }
+      if (!unitName) {
+        setError('err-unit-name', '請輸入社名');
+        valid = false;
+      }
+      if (!chairName) {
+        setError('err-chair-name', '請輸入理事長姓名以供確認');
+        valid = false;
+      }
+
+      const filledRows = participantRows.filter(r => r.name.trim() !== '' || r.phone.trim() !== '');
+      if (filledRows.length === 0) {
+        setError('err-participants', '請至少填寫一位報名人員的姓名與聯絡電話');
+        valid = false;
+      } else {
+        for (const r of filledRows) {
+          if (!r.name.trim() || !r.phone.trim()) {
+            setError('err-participants', '已填寫的人員列請務必補齊「姓名」與「聯絡電話」');
+            valid = false;
+            break;
+          }
+        }
+      }
+
+      if (!valid) {
+        showToast('請檢查並補齊必填欄位', 'error');
+        return;
+      }
+
+      const record = {
+        id: 'reg_' + Date.now(),
+        unitCode,
+        unitName,
+        chairName,
+        rocDate: `${rocY}年${rocM}月${rocD}日`,
+        submittedAt: new Date().toISOString(),
+        participants: filledRows.map(r => ({
+          name: r.name.trim(),
+          gender: r.gender,
+          title: r.title.trim() || '—',
+          phone: r.phone.trim(),
+          vegetarian: Boolean(r.vegetarian)
+        }))
+      };
+
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-btn-text');
+      submitBtn.disabled = true;
+      submitText.textContent = gasUrl ? '寫入雲端中...' : '送出中...';
+
+      let cloudStatusMsg = '本機模式：資料已暫存於目前瀏覽器。如需集中彙整，可至「報名名單 → 雲端後臺設定」串接 Google 試算表。';
+      let cloudStatusClass = 'text-xs font-medium px-3 py-2 rounded-lg bg-slate-100 text-slate-700';
+
+      if (gasUrl) {
+        try {
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ record })
+          });
+          const result = await res.json();
+          if (result && result.ok) {
+            cloudStatusMsg = '✓ 已自動寫入 Google 試算表雲端後臺！';
+            cloudStatusClass = 'text-xs font-medium px-3 py-2 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200';
+          } else {
+            throw new Error('GAS error');
+          }
+        } catch (err) {
+          cloudStatusMsg = '⚠ 雲端寫入未成功，資料已先暫存於本機。請檢查後臺網址或複製下方文字回傳區會。';
+          cloudStatusClass = 'text-xs font-medium px-3 py-2 rounded-lg bg-amber-50 text-amber-800 border border-amber-200';
+        }
+      }
+
+      registrations.unshift(record);
+      saveRegistrations();
+      updateBadgesAndKPIs();
+      renderTable();
+
+      const statusEl = document.getElementById('modal-sync-status');
+      statusEl.textContent = cloudStatusMsg;
+      statusEl.className = cloudStatusClass;
+
+      const lineText = formatLineMessage(record);
+      document.getElementById('modal-line-text').textContent = lineText;
+      const modal = document.getElementById('success-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      submitBtn.disabled = false;
+      submitText.textContent = '送出報名表';
+
+      resetForm();
+      showToast('報名表已送出成功');
+    });
+
+    // Update KPIs and badge
+    function updateBadgesAndKPIs() {
+      const unitSet = new Set(registrations.map(r => `${r.unitCode}-${r.unitName}`));
+      let totalPeople = 0;
+      let totalVeg = 0;
+      registrations.forEach(r => {
+        r.participants.forEach(p => {
+          totalPeople++;
+          if (p.vegetarian) totalVeg++;
+        });
+      });
+
+      document.getElementById('nav-count-badge').textContent = totalPeople;
+      document.getElementById('kpi-units').textContent = unitSet.size;
+      document.getElementById('kpi-total').textContent = totalPeople;
+      document.getElementById('kpi-veg').textContent = totalVeg;
+      document.getElementById('kpi-nonveg').textContent = Math.max(0, totalPeople - totalVeg);
+    }
+
+    // Render registrations table
+    function renderTable() {
+      updateBadgesAndKPIs();
+      const query = document.getElementById('search-input').value.trim().toLowerCase();
+      const diet = document.getElementById('diet-filter').value;
+      const tbody = document.getElementById('registration-table-body');
+      const emptyState = document.getElementById('empty-list-state');
+
+      const flatRows = [];
+      registrations.forEach(r => {
+        r.participants.forEach((p, pIdx) => {
+          const matchesQuery = !query || [
+            r.unitCode, r.unitName, p.name, p.phone, p.title
+          ].some(val => String(val).toLowerCase().includes(query));
+
+          const matchesDiet =
+            diet === 'all' ||
+            (diet === 'veg' && p.vegetarian) ||
+            (diet === 'nonveg' && !p.vegetarian);
+
+          if (matchesQuery && matchesDiet) {
+            flatRows.push({ reg: r, p, pIdx });
+          }
+        });
+      });
+
+      if (flatRows.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = flatRows.map(({ reg, p, pIdx }) => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="px-4 py-3 font-mono text-slate-700 whitespace-nowrap">${esc(reg.unitCode)}</td>
+          <td class="px-4 py-3 font-medium text-slate-900 whitespace-nowrap">${esc(reg.unitName)}儲蓄互助社</td>
+          <td class="px-4 py-3 font-semibold text-slate-900 whitespace-nowrap">${esc(p.name)}</td>
+          <td class="px-4 py-3 text-slate-600 whitespace-nowrap">${esc(p.gender || '—')}</td>
+          <td class="px-4 py-3 text-slate-700 whitespace-nowrap">${esc(p.title)}</td>
+          <td class="px-4 py-3 font-mono text-slate-700 whitespace-nowrap">${esc(p.phone)}</td>
+          <td class="px-4 py-3 text-center whitespace-nowrap">
+            ${p.vegetarian
+              ? '<span class="inline-flex px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">V</span>'
+              : '<span class="text-slate-400 text-xs">葷食</span>'}
+          </td>
+          <td class="px-4 py-3 text-slate-500 text-xs whitespace-nowrap">${esc(reg.rocDate)}</td>
+          <td class="px-4 py-3 text-right whitespace-nowrap no-print">
+            <button type="button" data-action="copy-reg" data-reg-id="${esc(reg.id)}" class="text-xs font-medium text-teal-700 hover:underline mr-2.5">LINE文字</button>
+            <button type="button" data-action="delete-person" data-reg-id="${esc(reg.id)}" data-p-idx="${pIdx}" class="text-xs font-medium text-rose-600 hover:underline">刪除</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    document.getElementById('search-input').addEventListener('input', renderTable);
+    document.getElementById('diet-filter').addEventListener('change', renderTable);
+
+    document.getElementById('registration-table-body').addEventListener('click', (e) => {
+      const copyBtn = e.target.closest('[data-action="copy-reg"]');
+      if (copyBtn) {
+        const reg = registrations.find(r => r.id === copyBtn.dataset.regId);
+        if (reg) copyText(formatLineMessage(reg));
+        return;
+      }
+
+      const delBtn = e.target.closest('[data-action="delete-person"]');
+      if (delBtn) {
+        const regId = delBtn.dataset.regId;
+        const pIdx = Number(delBtn.dataset.pIdx);
+        const reg = registrations.find(r => r.id === regId);
+        if (!reg || !reg.participants[pIdx]) return;
+        const pName = reg.participants[pIdx].name;
+        openConfirmModal('刪除報名人員', `確定要刪除「${reg.unitName}儲蓄互助社－${pName}」的報名資料嗎？`, () => {
+          reg.participants.splice(pIdx, 1);
+          if (reg.participants.length === 0) {
+            registrations = registrations.filter(r => r.id !== regId);
+          }
+          saveRegistrations();
+          renderTable();
+          showToast('已刪除該筆報名資料', 'info');
+        });
+      }
+    });
+
+    // Export CSV (UTF-8 BOM for Excel)
+    document.getElementById('export-csv-btn').addEventListener('click', () => {
+      if (registrations.length === 0) {
+        showToast('目前無報名資料可匯出', 'error');
+        return;
+      }
+      const headers = ['社號', '社名', '姓名', '性別', '職稱', '聯絡電話', '素食', '理事長', '填表日期'];
+      const rows = [headers];
+      registrations.forEach(r => {
+        r.participants.forEach(p => {
+          rows.push([
+            r.unitCode,
+            `${r.unitName}儲蓄互助社`,
+            p.name,
+            p.gender || '',
+            p.title,
+            p.phone,
+            p.vegetarian ? 'V' : '',
+            r.chairName,
+            r.rocDate
+          ]);
+        });
+      });
+      const csvContent = '\uFEFF' + rows.map(row =>
+        row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')
+      ).join('\r\n');
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '116儲蓄互助社理事長研習會_北區報名名單.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('已匯出 CSV 檔案');
+    });
+
+    // Copy all LINE summary
+    document.getElementById('copy-all-line-btn').addEventListener('click', () => {
+      if (registrations.length === 0) {
+        showToast('目前無報名資料可複製', 'error');
+        return;
+      }
+      const text = registrations.map(r => formatLineMessage(r)).join('\n\n');
+      copyText(text);
+    });
+
+    document.getElementById('print-list-btn').addEventListener('click', () => {
+      window.print();
+    });
+
+    document.getElementById('clear-all-btn').addEventListener('click', () => {
+      if (registrations.length === 0) return;
+      openConfirmModal('清空所有紀錄', '確定要清空本機所有已送出的報名紀錄嗎？此動作無法復原。', () => {
+        registrations = [];
+        saveRegistrations();
+        renderTable();
+        showToast('已清空所有報名紀錄', 'info');
+      });
+    });
+
+    // Modals
+    function openConfirmModal(title, message, onConfirm) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      pendingConfirmAction = onConfirm;
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeConfirmModal() {
+      const modal = document.getElementById('confirm-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      pendingConfirmAction = null;
+    }
+
+    document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+    document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+      if (typeof pendingConfirmAction === 'function') pendingConfirmAction();
+      closeConfirmModal();
+    });
+
+    document.getElementById('close-modal-btn').addEventListener('click', () => {
+      const modal = document.getElementById('success-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('modal-copy-btn').addEventListener('click', () => {
+      copyText(document.getElementById('modal-line-text').textContent);
+    });
+
+    document.getElementById('modal-view-list-btn').addEventListener('click', () => {
+      const modal = document.getElementById('success-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      switchTab('list');
+    });
+
+    document.getElementById('go-to-form-btn').addEventListener('click', () => switchTab('form'));
+    document.getElementById('dismiss-notice-btn').addEventListener('click', () => {
+      document.getElementById('doc-notice').classList.add('hidden');
+    });
+
+    // Nav tabs click
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    // Cloud modal events
+    function openCloudModal() {
+      document.getElementById('gas-url-input').value = gasUrl;
+      document.getElementById('gas-code-block').textContent = GAS_CODE;
+      document.getElementById('cloud-test-msg').textContent = '';
+      const modal = document.getElementById('cloud-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCloudModal() {
+      const modal = document.getElementById('cloud-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('open-cloud-modal-nav').addEventListener('click', openCloudModal);
+    document.getElementById('open-cloud-modal-btn').addEventListener('click', openCloudModal);
+    document.getElementById('close-cloud-modal-btn').addEventListener('click', closeCloudModal);
+    document.getElementById('copy-gas-code-btn').addEventListener('click', () => copyText(GAS_CODE));
+    document.getElementById('sync-cloud-btn').addEventListener('click', () => syncFromCloud(true));
+
+    document.getElementById('save-gas-url-btn').addEventListener('click', async () => {
+      const val = document.getElementById('gas-url-input').value.trim();
+      const msgEl = document.getElementById('cloud-test-msg');
+      if (!val) {
+        msgEl.textContent = '請輸入有效的 Google Apps Script 網址';
+        msgEl.className = 'text-xs text-rose-600';
+        return;
+      }
+      if (!val.startsWith('https://script.google.com/')) {
+        msgEl.textContent = '網址須以 https://script.google.com/ 開頭';
+        msgEl.className = 'text-xs text-rose-600';
+        return;
+      }
+      saveGasUrl(val);
+      msgEl.textContent = '已儲存網址，正在測試連線...';
+      msgEl.className = 'text-xs text-slate-500';
+      const ok = await syncFromCloud(false);
+      if (ok) {
+        msgEl.textContent = '✓ 連線成功，已同步試算表資料！';
+        msgEl.className = 'text-xs text-emerald-700 font-medium';
+        showToast('已成功串接 Google 試算表後臺');
+      } else {
+        msgEl.textContent = '已儲存，但測試讀取失敗（請確認部署權限為「所有人」）。';
+        msgEl.className = 'text-xs text-amber-700 font-medium';
+      }
+    });
+
+    document.getElementById('test-gas-url-btn').addEventListener('click', async () => {
+      const val = document.getElementById('gas-url-input').value.trim();
+      const msgEl = document.getElementById('cloud-test-msg');
+      if (!val.startsWith('https://script.google.com/')) {
+        msgEl.textContent = '請先輸入正確的 https://script.google.com/... 網址';
+        msgEl.className = 'text-xs text-rose-600';
+        return;
+      }
+      msgEl.textContent = '連線測試中...';
+      msgEl.className = 'text-xs text-slate-500';
+      try {
+        const res = await fetch(val, { method: 'GET' });
+        const json = await res.json();
+        if (json && json.ok) {
+          msgEl.textContent = `✓ 連線正常！試算表目前共有 ${Array.isArray(json.rows) ? json.rows.length : 0} 筆人員紀錄。`;
+          msgEl.className = 'text-xs text-emerald-700 font-medium';
+        } else {
+          throw new Error('bad json');
+        }
+      } catch (err) {
+        msgEl.textContent = '✗ 無法連線，請確認網址正確且部署存取權限設為「所有人」。';
+        msgEl.className = 'text-xs text-rose-600 font-medium';
+      }
+    });
+
+    document.getElementById('disconnect-gas-btn').addEventListener('click', () => {
+      try { localStorage.removeItem(GAS_URL_KEY); } catch (e) {}
+      gasUrl = DEFAULT_GAS_URL;
+      updateCloudUI();
+      document.getElementById('gas-url-input').value = gasUrl;
+      document.getElementById('cloud-test-msg').textContent = '已恢復預設雲端後臺網址。';
+      document.getElementById('cloud-test-msg').className = 'text-xs text-slate-500';
+      showToast('已恢復預設雲端後臺', 'info');
+    });
+
+    // Init
+    loadRegistrations();
+    loadGasUrl();
+    updateCloudUI();
+    createDefaultRows();
+    renderParticipants();
+    setDefaultRocDate();
+    updateBadgesAndKPIs();
+    setTimeout(resizeSignaturePad, 50);
+    if (window.lucide && typeof window.lucide.createIcons === 'function') {
+      window.lucide.createIcons();
+    }
+  </script>
+</body>
+</html>
